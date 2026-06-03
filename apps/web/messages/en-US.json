@@ -1,0 +1,134 @@
+{
+  "HomePage": {
+    "activeDealsIntro": "Prioritized by target close, open blockers, investor readiness, and pending commitments.",
+    "activeDealsTitle": "Active deal workspaces",
+    "blockersLabel": "Open blockers",
+    "dealDescription": "{vehicle} in {jurisdiction}",
+    "dealLink": "Open workspace",
+    "eyebrow": "Private markets operations",
+    "heading": "Deal workspaces",
+    "intro": "Review the private-market workspaces that need closing attention.",
+    "investorsLabel": "Investors",
+    "pendingCommitmentsLabel": "Pending",
+    "targetCloseLabel": "Target close"
+  },
+  "DealPage": {
+    "backLink": "Back home",
+    "heading": "Northstar Energy operator workspace",
+    "intro": "Static integration view for checking deal workspace rendering in the Next.js app."
+  },
+  "DealLayout": {
+    "backLink": "Back home",
+    "closingReview": "Target close",
+    "heading": "Northstar Energy dashboard",
+    "lastUpdated": "Last updated",
+    "lifecycle": "Lifecycle",
+    "rail": {
+      "blockedInvestors": "Blocked investors",
+      "criticalBlockers": "Critical blockers",
+      "documentIssues": "Document issues",
+      "exceptionQueue": "Exception queue",
+      "operationalSnapshot": "Operational snapshot",
+      "readiness": "Readiness",
+      "targetClose": "Target close",
+      "warningBlockers": "Warning blockers"
+    },
+    "sidebar": {
+      "collapseNavigation": "Collapse deal workspace navigation",
+      "localeSelector": {
+        "currentLocale": "Current language: {locale}",
+        "label": "Language",
+        "locales": {
+          "enUS": "English",
+          "frFR": "Français"
+        },
+        "menuLabel": "Choose language",
+        "triggerLabel": "Change language, current language: {locale}"
+      },
+      "mobileDescription": "Mobile navigation for opening Northstar Energy deal sections.",
+      "mobileTitle": "Deal workspace navigation",
+      "navigationGroup": "Deal",
+      "openNavigation": "Open deal workspace navigation",
+      "toggleNavigation": "Show or hide deal workspace navigation",
+      "userName": "Fixture viewer",
+      "userRole": "Read-only demo",
+      "workspaceName": "Demo workspace"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "commitments": "Commitments",
+      "documents": "Documents"
+    },
+    "tabsLabel": "Deal sections",
+    "vehicle": "Vehicle",
+    "workspace": "Deal workspace",
+    "workspaceLabel": "{title} deal workspace"
+  },
+  "DealCommitments": {
+    "inspector": {
+      "closeLabel": "Close commitment inspector",
+      "closeText": "Close",
+      "description": "Inspect investor readiness, blockers, evidence, and activity.",
+      "title": "Commitment details"
+    },
+    "pending": {
+      "actions": {
+        "approveLabel": "Approve {investorName} commitment",
+        "approveText": "Approve",
+        "rejectLabel": "Reject {investorName} commitment",
+        "rejectText": "Reject"
+      },
+      "columns": {
+        "actions": "Actions",
+        "commitment": "Commitment",
+        "entity": "Entity",
+        "investor": "Investor",
+        "status": "Status",
+        "submitted": "Submitted"
+      },
+      "empty": {
+        "description": "New investor submissions will appear here after access review.",
+        "title": "No pending commitments"
+      },
+      "disabledReasons": {
+        "fixtureDemoReadOnly": "Fixture demo is read-only; approval or rejection is not saved",
+        "sourceOfFundsUpload": "Awaiting source-of-funds upload"
+      },
+      "loadingLabel": "Loading pending commitment",
+      "row": {
+        "noContact": "No contact on file",
+        "submittedLabel": "Submitted {submittedAt}"
+      },
+      "status": {
+        "needsInformation": "Needs information",
+        "submitted": "Submitted",
+        "underReview": "Under review"
+      },
+      "subtitle": "Review submitted commitments before they enter operational readiness.",
+      "title": "Pending commitments"
+    },
+    "workspaceLabel": "Commitments workspace"
+  },
+  "RootLoading": {
+    "label": "Loading application"
+  },
+  "DealLoading": {
+    "label": "Loading deal"
+  },
+  "RootError": {
+    "body": "The shell could not render this page. Retry the fixture view or return later.",
+    "heading": "Application error",
+    "reset": "Retry"
+  },
+  "DealError": {
+    "body": "The deal dashboard could not be displayed. Retry rendering or return home.",
+    "heading": "Deal error",
+    "homeLink": "Back home",
+    "reset": "Retry"
+  },
+  "NotFound": {
+    "body": "This route is not available in the current demo surface.",
+    "heading": "Deal not found",
+    "homeLink": "Back home"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "@repo/kit",
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./deal-operational-overview": {
+      "types": "./src/deal/deal-operational-overview/index.ts",
+      "import": "./src/deal/deal-operational-overview/index.ts"
+    },
+    "./deal-operational-overview/model": {
+      "types": "./src/deal/deal-operational-overview/deal-operational-overview.model.ts",
+      "import": "./src/deal/deal-operational-overview/deal-operational-overview.model.ts"
+    },
+    "./deal-operational-overview/server": {
+      "types": "./src/deal/deal-operational-overview/server.ts",
+      "import": "./src/deal/deal-operational-overview/server.ts"
+    },
+    "./deal-progress-panel": {
+      "types": "./src/deal/deal-progress-panel/index.ts",
+      "import": "./src/deal/deal-progress-panel/index.ts"
+    },
+    "./deal-workspace-header": {
+      "types": "./src/deal/deal-workspace-header/index.ts",
+      "import": "./src/deal/deal-workspace-header/index.ts"
+    },
+    "./deal-commitments-table": {
+      "types": "./src/commitment/deal-commitments-table/index.ts",
+      "import": "./src/commitment/deal-commitments-table/index.ts"
+    },
+    "./deal-pending-commitments-table": {
+      "types": "./src/commitment/deal-pending-commitments-table/index.ts",
+      "import": "./src/commitment/deal-pending-commitments-table/index.ts"
+    },
+    "./deal-commitment-inspector": {
+      "types": "./src/commitment/deal-commitment-inspector/index.ts",
+      "import": "./src/commitment/deal-commitment-inspector/index.ts"
+    },
+    "./deal-documents-evidence": {
+      "types": "./src/document/deal-documents-evidence/index.ts",
+      "import": "./src/document/deal-documents-evidence/index.ts"
+    },
+    "./deal-documents-evidence/model": {
+      "types": "./src/document/deal-documents-evidence/deal-documents-evidence.model.ts",
+      "import": "./src/document/deal-documents-evidence/deal-documents-evidence.model.ts"
+    }
+  },
+  "dependencies": {
+    "@repo/domain": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "lucide-react": "^1.14.0",
+    "ts-pattern": "^5.9.0"
+  },
+  "devDependencies": {
+    "@repo/test-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitest/coverage-v8": "^4.1.5",
+    "axe-core": "^4.11.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "vitest": "^4.1.5",
+    "vitest-axe": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "check:contracts": "node scripts/check-kit-contract.mjs",
+    "lint": "biome check ./src ./scripts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "pnpm check:contracts && vitest run",
+    "test:coverage": "pnpm check:contracts && vitest run --coverage"
+  }
+}

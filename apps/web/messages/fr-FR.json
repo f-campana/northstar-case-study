@@ -1,0 +1,134 @@
+{
+  "HomePage": {
+    "activeDealsIntro": "Priorisés par clôture cible, blocages ouverts, préparation investisseur et engagements en attente.",
+    "activeDealsTitle": "Espaces deal actifs",
+    "blockersLabel": "Blocages ouverts",
+    "dealDescription": "{vehicle} au {jurisdiction}",
+    "dealLink": "Ouvrir l’espace",
+    "eyebrow": "Opérations marchés privés",
+    "heading": "Espaces deal",
+    "intro": "Revoir les espaces de marchés privés qui demandent une attention avant clôture.",
+    "investorsLabel": "Investisseurs",
+    "pendingCommitmentsLabel": "En attente",
+    "targetCloseLabel": "Clôture cible"
+  },
+  "DealPage": {
+    "backLink": "Retour à l’accueil",
+    "heading": "Espace opérateur Northstar Energy",
+    "intro": "Vue d’intégration statique pour vérifier le rendu de l’espace deal dans l’application Next.js."
+  },
+  "DealLayout": {
+    "backLink": "Retour à l’accueil",
+    "closingReview": "Clôture cible",
+    "heading": "Tableau de bord Northstar Energy",
+    "lastUpdated": "Mise à jour",
+    "lifecycle": "Cycle",
+    "rail": {
+      "blockedInvestors": "Investisseurs bloqués",
+      "criticalBlockers": "Blocages critiques",
+      "documentIssues": "Problèmes documents",
+      "exceptionQueue": "File d’exceptions",
+      "operationalSnapshot": "Instantané opérationnel",
+      "readiness": "Préparation",
+      "targetClose": "Clôture cible",
+      "warningBlockers": "Blocages à surveiller"
+    },
+    "sidebar": {
+      "collapseNavigation": "Réduire la navigation de l’espace deal",
+      "localeSelector": {
+        "currentLocale": "Langue actuelle : {locale}",
+        "label": "Langue",
+        "locales": {
+          "enUS": "English",
+          "frFR": "Français"
+        },
+        "menuLabel": "Choisir la langue",
+        "triggerLabel": "Changer la langue, langue actuelle : {locale}"
+      },
+      "mobileDescription": "Navigation mobile pour ouvrir les sections du deal Northstar Energy.",
+      "mobileTitle": "Navigation de l’espace deal",
+      "navigationGroup": "Deal",
+      "openNavigation": "Ouvrir la navigation de l’espace deal",
+      "toggleNavigation": "Afficher ou masquer la navigation de l’espace deal",
+      "userName": "Lecteur de demo",
+      "userRole": "Demo en lecture seule",
+      "workspaceName": "Espace demo"
+    },
+    "tabs": {
+      "overview": "Vue d’ensemble",
+      "commitments": "Engagements",
+      "documents": "Documents"
+    },
+    "tabsLabel": "Sections du deal",
+    "vehicle": "Véhicule",
+    "workspace": "Espace deal",
+    "workspaceLabel": "{title} - espace deal"
+  },
+  "DealCommitments": {
+    "inspector": {
+      "closeLabel": "Fermer l’inspecteur engagement",
+      "closeText": "Fermer",
+      "description": "Inspecter la préparation investisseur, les blocages, les preuves et l’activité.",
+      "title": "Détails de l’engagement"
+    },
+    "pending": {
+      "actions": {
+        "approveLabel": "Approuver l’engagement de {investorName}",
+        "approveText": "Approuver",
+        "rejectLabel": "Rejeter l’engagement de {investorName}",
+        "rejectText": "Rejeter"
+      },
+      "columns": {
+        "actions": "Actions",
+        "commitment": "Engagement",
+        "entity": "Entité",
+        "investor": "Investisseur",
+        "status": "Statut",
+        "submitted": "Soumis"
+      },
+      "empty": {
+        "description": "Les nouvelles soumissions investisseur apparaîtront ici après revue d’accès.",
+        "title": "Aucun engagement en attente"
+      },
+      "disabledReasons": {
+        "fixtureDemoReadOnly": "Démo fixture en lecture seule ; approbation ou rejet non enregistré",
+        "sourceOfFundsUpload": "En attente du justificatif d’origine des fonds"
+      },
+      "loadingLabel": "Chargement engagement en attente",
+      "row": {
+        "noContact": "Aucun contact renseigné",
+        "submittedLabel": "Soumis {submittedAt}"
+      },
+      "status": {
+        "needsInformation": "Informations requises",
+        "submitted": "Soumis",
+        "underReview": "En revue"
+      },
+      "subtitle": "Examinez les engagements soumis avant leur entrée en suivi opérationnel.",
+      "title": "Engagements en attente"
+    },
+    "workspaceLabel": "Espace engagements"
+  },
+  "RootLoading": {
+    "label": "Chargement de l’application"
+  },
+  "DealLoading": {
+    "label": "Chargement du deal"
+  },
+  "RootError": {
+    "body": "Le shell n’a pas pu afficher cette page. Relancez la vue fixture ou réessayez plus tard.",
+    "heading": "Erreur d’application",
+    "reset": "Réessayer"
+  },
+  "DealError": {
+    "body": "Le tableau de bord du deal n’a pas pu être affiché. Relancez le rendu ou revenez à l’accueil.",
+    "heading": "Erreur sur le deal",
+    "homeLink": "Retour à l’accueil",
+    "reset": "Réessayer"
+  },
+  "NotFound": {
+    "body": "Cette route n’est pas disponible dans la surface de démo actuelle.",
+    "heading": "Deal introuvable",
+    "homeLink": "Retour à l’accueil"
+  }
+}

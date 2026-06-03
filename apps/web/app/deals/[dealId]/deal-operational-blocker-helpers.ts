@@ -1,0 +1,115 @@
+import type { DealOperationalBlocker } from '@repo/kit/deal-operational-overview'
+
+import { type AppLocale, defaultLocale } from '@/i18n/config'
+import type { DealOperationalCenterDTO } from '@/server/deals'
+import { getDealOperationalCopy } from './deal-operational-copy'
+import { countLabel, formatDateTimeLabel } from './deal-operational-formatting'
+import { blockerSurfaceLabel, ownerLabel, severityLabel } from './deal-operational-labels'
+
+export const selectPriorityBlockers = (
+  data: DealOperationalCenterDTO,
+): readonly DealOperationalCenterDTO['blockers'][number][] => {
+  const unresolvedBlockers = data.blockers.filter((blocker) => !blocker.resolved)
+  const aboutBlockers = unresolvedBlockers.filter((blocker) => blocker.routeHint === 'about')
+  const aboutBlockerIds = new Set(aboutBlockers.map((blocker) => blocker.id))
+  const closeCriticalBlockers = unresolvedBlockers.filter(
+    (blocker) => blocker.severity === 'critical' && !aboutBlockerIds.has(blocker.id),
+  )
+  const selectedBlockerIds = new Set([
+    ...aboutBlockers.map((blocker) => blocker.id),
+    ...closeCriticalBlockers.map((blocker) => blocker.id),
+  ])
+  const remainingBlockers = unresolvedBlockers.filter(
+    (blocker) => !selectedBlockerIds.has(blocker.id),
+  )
+
+  return [...aboutBlockers, ...closeCriticalBlockers, ...remainingBlockers]
+}
+
+export const mapOperationalBlocker = (
+  blocker: DealOperationalCenterDTO['blockers'][number],
+  data: DealOperationalCenterDTO,
+  locale: AppLocale = defaultLocale,
+): DealOperationalBlocker => {
+  const investorCountLabel = countLabel(
+    blocker.relatedInvestorIds.length,
+    locale === 'fr-FR' ? 'investisseur' : 'investor',
+  )
+  const documentCountLabel = countLabel(blocker.relatedDocumentIds.length, 'document')
+  const dueLabel = getBlockerDueLabel(blocker, data, locale)
+
+  return {
+    description: blocker.description,
+    id: blocker.id,
+    owner: ownerLabel(blocker.owner, locale),
+    severity: blocker.severity,
+    severityLabel: severityLabel(blocker.severity, locale),
+    surfaceLabel: blockerSurfaceLabel(blocker.type, locale),
+    title: blocker.title,
+    ...(documentCountLabel === undefined ? {} : { documentCountLabel }),
+    ...(dueLabel === undefined ? {} : { dueLabel }),
+    ...(investorCountLabel === undefined ? {} : { investorCountLabel }),
+  }
+}
+
+export const getUnresolvedBlockerCounts = (
+  data: DealOperationalCenterDTO,
+): Record<DealOperationalCenterDTO['blockers'][number]['severity'], number> => {
+  const counts = { critical: 0, info: 0, warning: 0 }
+
+  for (const blocker of data.blockers) {
+    if (!blocker.resolved) {
+      counts[blocker.severity] += 1
+    }
+  }
+
+  return counts
+}
+
+export const getRequiredDocumentIssueCount = (data: DealOperationalCenterDTO): number =>
+  data.documents.requirements.filter(
+    (document) =>
+      document.requirement.kind === 'required' &&
+      REQUIRED_DOCUMENT_ISSUE_BY_STATUS[document.status],
+  ).length
+
+const REQUIRED_DOCUMENT_ISSUE_BY_STATUS = {
+  approved: false,
+  expired: true,
+  missing: true,
+  rejected: true,
+  under_review: false,
+  uploaded: false,
+} as const satisfies Record<
+  DealOperationalCenterDTO['documents']['requirements'][number]['status'],
+  boolean
+>
+
+export const getBlockedInvestorCount = (data: DealOperationalCenterDTO): number =>
+  data.investors.filter((investor) => investor.readinessState === 'blocked').length
+
+const getBlockerDueLabel = (
+  blocker: DealOperationalCenterDTO['blockers'][number],
+  data: DealOperationalCenterDTO,
+  locale: AppLocale,
+): string | undefined => {
+  const copy = getDealOperationalCopy(locale)
+
+  if (blocker.type === 'deadline') {
+    return `${locale === 'fr-FR' ? 'Clôture cible' : 'Target close'} ${formatDateTimeLabel(
+      data.deal.targetCloseDate,
+      locale,
+    )}`
+  }
+
+  const dueDates = data.documents.requirements
+    .filter((document) => blocker.relatedDocumentIds.includes(document.id))
+    .map((document) => document.dueDate)
+    .filter((dueDate): dueDate is string => dueDate !== undefined)
+    .sort()
+  const earliestDueDate = dueDates.at(0)
+
+  return earliestDueDate === undefined
+    ? undefined
+    : `${copy.documents.duePrefix} ${formatDateTimeLabel(earliestDueDate, locale)}`
+}

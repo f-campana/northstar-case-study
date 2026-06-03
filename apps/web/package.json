@@ -1,0 +1,43 @@
+{
+  "name": "@repo/web",
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@repo/core": "workspace:*",
+    "@repo/domain": "workspace:*",
+    "@repo/kit": "workspace:*",
+    "@repo/tailwind-config": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "@trpc/server": "^11.17.0",
+    "lucide-react": "^1.14.0",
+    "next": "^16.2.6",
+    "next-intl": "^4.11.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@repo/test-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react-scan": "^0.5.6",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  },
+  "scripts": {
+    "build": "next build",
+    "bundle:report": "next build && node scripts/report-route-bundles.mjs",
+    "dev": "next dev",
+    "dev:scan": "NEXT_PUBLIC_REACT_SCAN=1 next dev",
+    "e2e": "playwright test",
+    "lint": "cd ../.. && biome check --config-path biome.json apps/web",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit -p tsconfig.json"
+  }
+}
